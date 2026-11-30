@@ -1,9 +1,9 @@
-:root{--bg:#f6faf9;--card:#ffffff;--ink:#12302c;--mut:#4b6762;--line:#d3e3df;--ac:#0f766e;--on:#ffffff;--bad:#b42318;--ok:#15803d}
-:root[data-theme=dark]{--bg:#0c1917;--card:#132522;--ink:#e3f2ef;--mut:#9cbab4;--line:#254039;--ac:#2dd4bf;--on:#062b27;--bad:#f87171;--ok:#4ade80}
+:root{--bg:#fffaf0;--card:#ffffff;--ink:#1b2a22;--mut:#55635a;--line:#e8dcc4;--ac:#1f6f43;--on:#ffffff;--bad:#b3001b;--ok:#15803d;--red:#b3001b;--gold:#d4a017}
+:root[data-theme=dark]{--bg:#0b1f17;--card:#12291f;--ink:#f8f1e3;--mut:#b9c8bd;--line:#2b4537;--ac:#4ade80;--on:#06281a;--bad:#ff8a8a;--ok:#4ade80;--red:#ff8a8a;--gold:#f2c14e}
 *{box-sizing:border-box}
 html{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito",system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:var(--ac)}
 a:focus-visible,button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid var(--ac);outline-offset:2px}
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;padding:8px 14px;background:var(--ac);color:var(--on);border-radius:6px;font-weight:700}
@@ -61,3 +61,39 @@ h2{margin:0 0 12px;font-size:1.25rem}
 .thanks{border-left:4px solid var(--ok)}
 footer{max-width:960px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Christmas theme ---------- */
+h1,h2,.brand{font-family:"Mountains of Christmas","Nunito",cursive;letter-spacing:.02em}
+h1{color:var(--red)}
+.brand::before{content:"\1F384  ";font-family:system-ui}
+.top{border-bottom:3px dashed var(--gold)}
+.top nav a.active{background:var(--red);color:#fff}
+.hero{position:relative;overflow:hidden;margin:0 -16px;padding:40px 24px 64px;border-radius:0 0 24px 24px;
+  background:linear-gradient(160deg,#0b3d2e 0%,#14532d 55%,#8b0f1f 100%);color:#fff}
+.hero h1{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.hero .lead{color:#fde7b0}
+.hero .eyebrow{color:#f2c14e}
+.hero .btn{background:#c8102e;border-color:#c8102e;color:#fff}
+.hero .btn.ghost{background:transparent;border-color:#fde7b0;color:#fde7b0}
+.hero::before{content:"";position:absolute;inset:-120px 0 0;pointer-events:none;opacity:.85;
+  background-image:radial-gradient(3px 3px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80px 120px,#fff 50%,transparent 51%),
+  radial-gradient(3px 3px at 150px 60px,rgba(255,255,255,.9) 50%,transparent 51%),radial-gradient(2px 2px at 220px 160px,#fff 50%,transparent 51%),
+  radial-gradient(4px 4px at 300px 90px,rgba(255,255,255,.8) 50%,transparent 51%);
+  background-size:320px 200px;animation:snowfall 12s linear infinite}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:16px;height:14px;pointer-events:none;
+  background:radial-gradient(circle at 10px 7px,#ff4d4d 4px,transparent 5px) 0 0/80px 14px,radial-gradient(circle at 30px 7px,#ffd24d 4px,transparent 5px) 0 0/80px 14px,
+  radial-gradient(circle at 50px 7px,#4dff88 4px,transparent 5px) 0 0/80px 14px,radial-gradient(circle at 70px 7px,#6db6ff 4px,transparent 5px) 0 0/80px 14px;
+  animation:twinkle 1.6s ease-in-out infinite alternate}
+.hero>*{position:relative}
+@keyframes snowfall{from{background-position:0 0}to{background-position:40px 200px}}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.panel{border-top:4px solid var(--red)}
+.project{border-top:4px solid var(--ac)}
+.project:hover{box-shadow:0 8px 20px rgba(200,16,46,.18)}
+.tag{border-color:var(--red);color:var(--red)}
+.dots i.on{background:var(--red)}
+.filters button{border-color:var(--red);color:var(--red)}
+.filters button[aria-pressed=true]{background:var(--red);color:#fff}
+footer{border-top:3px dashed var(--gold)}
+footer::before{content:"\2744  "}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}

@@ -1,5 +1,5 @@
-:root{--bg:#fffaf0;--card:#ffffff;--ink:#1b2a22;--mut:#55635a;--line:#e8dcc4;--ac:#1f6f43;--on:#ffffff;--bad:#b3001b;--ok:#15803d;--red:#b3001b;--gold:#d4a017}
-:root[data-theme=dark]{--bg:#0b1f17;--card:#12291f;--ink:#f8f1e3;--mut:#b9c8bd;--line:#2b4537;--ac:#4ade80;--on:#06281a;--bad:#ff8a8a;--ok:#4ade80;--red:#ff8a8a;--gold:#f2c14e}
+:root{--bg:#fffaf0;--card:#ffffff;--ink:#1b2a22;--mut:#55635a;--line:#e8dcc4;--ac:#1f6f43;--on:#ffffff;--bad:#b3001b;--ok:#15803d;--red:#b3001b;--gold:#d4a017;--panel:rgba(255,250,240,.96)}
+:root[data-theme=dark]{--bg:#0b1f17;--card:#12291f;--ink:#f8f1e3;--mut:#b9c8bd;--line:#2b4537;--ac:#4ade80;--on:#06281a;--bad:#ff8a8a;--ok:#4ade80;--red:#ff8a8a;--gold:#f2c14e;--panel:rgba(11,31,23,.95)}
 *{box-sizing:border-box}
 html{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -125,3 +125,11 @@ footer::before{content:"\2744  "}
 .todo .done{text-decoration:line-through;color:var(--mut)}
 .ok{color:var(--ok);font-weight:700;margin:8px 0 0}
 @media(max-width:520px){.stats{grid-template-columns:1fr}}
+
+/* ---------- Cozy room wallpaper ---------- */
+html{background:#3a1014}
+body{min-height:100vh;background:#3a1014 url("cozy-room.svg?v=1") center bottom/cover no-repeat fixed}
+main{margin:24px auto 16px;background:var(--panel);border:2px solid rgba(212,160,23,.55);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+footer{margin:0 auto 28px;background:var(--panel);border:2px solid rgba(212,160,23,.55)!important;border-radius:14px}
+.hero{margin:0;border-radius:16px}
+@media(max-width:1000px){main{margin:16px 10px}footer{margin:0 10px 20px}}

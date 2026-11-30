@@ -85,7 +85,7 @@ function WeatherWidget() {
           <button className="btn" type="submit">Search</button>
         </form>
       ) : (
-        <form className="inline-form" onSubmit={handleCoords}>
+        <form className="inline-form" onSubmit={handleCoords} noValidate>
           <label htmlFor="w-lat">Lat</label>
           <input id="w-lat" type="number" step="any" min="-90" max="90" value={coords.lat} onChange={(e) => setCoords({ ...coords, lat: e.target.value })} placeholder="37.45" />
           <label htmlFor="w-lon">Lon</label>

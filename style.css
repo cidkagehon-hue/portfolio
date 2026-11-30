@@ -97,3 +97,31 @@ h1{color:var(--red)}
 footer{border-top:3px dashed var(--gold)}
 footer::before{content:"\2744  "}
 @media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+
+/* ---------- Weeks 12–13 additions ---------- */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.week-badge{display:inline-block;margin-left:8px;padding:2px 10px;vertical-align:middle;font:700 .75rem/1.6 "Nunito",system-ui,sans-serif;letter-spacing:0;color:var(--on);background:var(--ac);border-radius:20px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{display:flex;flex-direction:column;align-items:center;padding:16px 8px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;text-align:center}
+.stat strong{font-size:2rem;line-height:1.1;color:var(--red)}
+.stat span{color:var(--mut);font-size:.9rem}
+.inline-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.inline-form input{flex:1 1 140px;min-width:0;padding:9px 12px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px}
+.inline-form label{font-weight:600}
+.weather-now{padding:12px 14px;background:var(--bg);border:1px dashed var(--line);border-radius:10px}
+.weather-now p{margin:0}
+.temp strong{font-size:1.6rem;color:var(--red);margin-right:6px}
+.profile{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.profile>div{flex:1 1 260px}
+.profile h2{margin-bottom:2px}
+.avatar{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;object-fit:cover;background:var(--ac);color:var(--on);font-size:2rem;font-weight:800;border:3px solid var(--gold)}
+.radios{display:flex;gap:16px;margin:8px 0 0;padding:0;border:0}
+.radios legend{font-weight:600;padding:0;margin-bottom:4px}
+.radios label{font-weight:400!important;margin:0!important}
+.check{display:flex;gap:8px;align-items:center;font-weight:400!important}
+.tag-x{margin-left:4px;padding:0 4px;border:0;background:transparent;color:inherit;font:inherit;font-weight:800;cursor:pointer}
+.todo{list-style:none;margin:0 0 12px;padding:0}
+.todo li{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.todo .done{text-decoration:line-through;color:var(--mut)}
+.ok{color:var(--ok);font-weight:700;margin:8px 0 0}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}

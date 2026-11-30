@@ -107,7 +107,7 @@ function WeatherWidget() {
         mode === 'city' ? (React.createElement("form", { className: "inline-form", onSubmit: searchCity },
             React.createElement("label", { htmlFor: "w-city", className: "sr-only" }, "City"),
             React.createElement("input", { id: "w-city", value: city, onChange: (e) => setCity(e.target.value), placeholder: "e.g. Ulaanbaatar" }),
-            React.createElement("button", { className: "btn", type: "submit" }, "Search"))) : (React.createElement("form", { className: "inline-form", onSubmit: handleCoords },
+            React.createElement("button", { className: "btn", type: "submit" }, "Search"))) : (React.createElement("form", { className: "inline-form", onSubmit: handleCoords, noValidate: true },
             React.createElement("label", { htmlFor: "w-lat" }, "Lat"),
             React.createElement("input", { id: "w-lat", type: "number", step: "any", min: "-90", max: "90", value: coords.lat, onChange: (e) => setCoords({ ...coords, lat: e.target.value }), placeholder: "37.45" }),
             React.createElement("label", { htmlFor: "w-lon" }, "Lon"),

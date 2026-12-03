@@ -1,4 +1,4 @@
-// pages/Home.jsx: hero with a terminal card, quick facts, featured project and 3 stat callouts
+// pages/Home.jsx: cozy room picture, hero with a terminal card, quick facts, featured project and 3 stat callouts
 function Terminal() {
   return (
     <div className="terminal" aria-label="About me, terminal style">
@@ -22,6 +22,11 @@ function Home() {
   const featured = PROJECTS.find((p) => p.featured);
   return (
     <>
+      <figure className="room-scene">
+        <img src="cozy-room.svg?v=1" width="1920" height="1080"
+          alt="A cozy Christmas living room: a decorated tree with gifts, a fireplace with stockings, Santa waving and two elves" />
+        <figcaption>🎄 Welcome in, make yourself cozy</figcaption>
+      </figure>
       <section className="hero">
         <div className="hero-copy">
           <p className="eyebrow">{PROFILE.major} student · Gachon University</p>

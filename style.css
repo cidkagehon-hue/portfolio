@@ -133,3 +133,15 @@ main{margin:24px auto 16px;background:var(--panel);border:2px solid rgba(212,160
 footer{margin:0 auto 28px;background:var(--panel);border:2px solid rgba(212,160,23,.55)!important;border-radius:14px}
 .hero{margin:0;border-radius:16px}
 @media(max-width:1000px){main{margin:16px 10px}footer{margin:0 10px 20px}}
+
+/* ---------- Personal touches: facts, featured project, story ---------- */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.fact{display:flex;gap:12px;align-items:center;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px}
+.fact-icon{font-size:1.7rem;line-height:1}
+.fact small{display:block;color:var(--mut);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fact strong{display:block;line-height:1.3}
+.featured{background:linear-gradient(135deg,var(--card) 60%,rgba(20,184,166,.12));border-top-color:#0f766e}
+.featured h2{font-size:1.6rem;margin-bottom:6px}
+.featured p:not(.week){color:var(--mut)}
+.team-badge{display:inline-block;margin-left:8px;padding:0 8px;font-size:.75rem;font-weight:700;color:var(--on);background:var(--ac);border-radius:20px;vertical-align:middle}
+.story p{margin:0 0 12px;max-width:68ch}

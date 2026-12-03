@@ -1,4 +1,4 @@
-// pages/Home.jsx: hero, 3 stat callouts, the weather widget and where each week shows up
+// pages/Home.jsx: hero, quick facts, featured project, 3 stat callouts, the weather widget and where each week shows up
 const WEATHER_CODES = {
   0: 'Clear sky', 1: 'Mainly clear', 2: 'Partly cloudy', 3: 'Overcast', 45: 'Fog', 48: 'Rime fog',
   51: 'Light drizzle', 53: 'Drizzle', 55: 'Heavy drizzle', 61: 'Light rain', 63: 'Rain', 65: 'Heavy rain',
@@ -108,18 +108,35 @@ function WeatherWidget() {
 function Home() {
   usePageTitle('Home');
   const techCount = new Set(PROJECTS.flatMap((p) => p.tech)).size;
+  const featured = PROJECTS.find((p) => p.featured);
   return (
     <>
       <section className="hero">
         <p className="eyebrow">{PROFILE.major} student · Gachon University</p>
         <h1>Hi, I'm {PROFILE.name}.</h1>
-        <p className="lead">{PROFILE.bio} This page collects what I built in Web Programming (K0126002).</p>
+        <p className="lead">{HERO_LEAD}</p>
         <div className="cta">
           <Link className="btn" to="/projects">See my projects</Link>
           <Link className="btn ghost" to="/about">About me</Link>
           <a className="btn ghost" href={HUB}>Homework hub</a>
         </div>
       </section>
+      <section className="facts" aria-label="Quick facts about me">
+        {FACTS.map((f) => <FactCard key={f.label} {...f} />)}
+      </section>
+      {featured && (
+        <section className="panel featured" aria-labelledby="feat-title">
+          <p className="week">Featured · {featured.week}{featured.team && <span className="team-badge">{featured.team}</span>}</p>
+          <h2 id="feat-title">{featured.title}</h2>
+          <p>{featured.summary}</p>
+          <div className="tags">{featured.tech.map((t) => <Tag key={t}>{t}</Tag>)}</div>
+          <div className="cta">
+            <a className="btn" href={featured.live}>Try the live app</a>
+            {featured.site && <a className="btn ghost" href={featured.site}>Project website</a>}
+            <Link className="btn ghost" to={'/projects/' + featured.id}>Details</Link>
+          </div>
+        </section>
+      )}
       <section className="stats" aria-label="At a glance">
         <StatCard value={PROJECTS.length} label="projects" />
         <StatCard value={techCount} label="technologies" />

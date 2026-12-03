@@ -10,4 +10,7 @@ Live: https://cidkagehon-hue.github.io/portfolio/
 - **Week 12** `useState` (likes, filter, theme) and `useEffect` (page title, saving the theme, loading my GitHub repos)
 - **Week 13** a controlled contact form with validation, and React Router (`/`, `/projects`, `/projects/:id`, `/contact`, 404)
 
-The JSX source is `src/app.jsx`. It is compiled ahead of time into `app.js`, so the browser does not need Babel.
+The JSX source is in `src/`. Each file is compiled ahead of time into the matching file in `js/`, so the browser does not need Babel. All the text (facts, my story, projects) lives in `src/data.js`.
+
+## Featured
+- **FINORA**, our team personal finance manager (with Anar): [live app](https://cidkagehon-hue.github.io/homework-site/FINORA/app/index.html) · [project website](https://cidkagehon-hue.github.io/homework-site/FINORA/)

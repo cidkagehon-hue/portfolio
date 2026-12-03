@@ -160,6 +160,10 @@ function About() {
         <ProfileEditor profile={profile} onCancel={() => setEditing(false)}
           onSave={(p) => { setProfile(p); setEditing(false); setSaved(true); }} />
       )}
+      <section className="panel story" aria-labelledby="story-title">
+        <h2 id="story-title">My story</h2>
+        {STORY.map((para, i) => <p key={i}>{para}</p>)}
+      </section>
       <section className="panel">
         <h2>Education</h2>
         <ul className="learned">

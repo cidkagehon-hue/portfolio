@@ -18,7 +18,29 @@ const EDUCATION = [
   { when: '2026 –', what: 'Gachon University', detail: 'Web Programming (K0126002) with Dr. Toshpulatov' }
 ];
 
+// Short facts shown on the Home page
+const FACTS = [
+  { icon: '🇲🇳', label: 'From', value: 'Mongolia' },
+  { icon: '🎓', label: 'Studying at', value: 'Gachon University, Korea' },
+  { icon: '🔐', label: 'Most curious about', value: 'Cybersecurity' },
+  { icon: '🗣️', label: 'Languages', value: 'Mongolian · English · Korean (learning)' }
+];
+
+const HERO_LEAD = "I'm a student from Mongolia at Gachon University in Korea. I'm learning to build for the web, and I'm most curious about cybersecurity: how sites work under the hood and how to keep them safe.";
+
+// "My story" on the About page: one string per paragraph, edit freely
+const STORY = [
+  "I'm Ankhaa, from Mongolia. I came to Korea to study at Gachon University, so right now I'm learning two kinds of language at once: Korean for everyday life, and the languages of the web for my future.",
+  "I like knowing how things work under the hood. That is what pulled me toward cybersecurity: before you can protect a website, you have to understand how it is built. Web Programming (K0126002) was my first big step, from plain HTML pages in Week 2 to React apps with routing by Week 13.",
+  "My biggest project so far is FINORA, a personal finance manager I built with my teammate Anar. Next I want to learn TypeScript and the OWASP Top 10, so the things I build are both useful and safe."
+];
+
 const PROJECTS = [
+  { id: 'finora', title: 'FINORA · Personal Finance Manager', tech: ['HTML', 'CSS', 'JavaScript'], week: 'Team project', team: 'with Anar',
+    featured: true,
+    summary: 'Our team project: track income and expenses, set monthly budgets, see charts and save toward goals, all in Korean won.',
+    details: 'A dashboard with balance, income, expenses and savings, a 6-month cash-flow chart and a spending-by-category doughnut (Chart.js). Transactions can be added, searched and filtered; budgets and savings goals are saved in localStorage. It also has a project website with the idea, features, tech stack and roadmap.',
+    live: HUB + 'FINORA/app/index.html', site: HUB + 'FINORA/', repo: GH + '/homework-site/tree/main/FINORA' },
   { id: 'homework-hub', title: 'Homework Hub', tech: ['HTML', 'CSS', 'JavaScript'], week: 'Weeks 2–13',
     summary: 'The site that collects every Web Programming assignment, generated from my folders by a small shell script.',
     details: 'Each week has its own folder. A build script reads the folders and writes the home page, so adding homework is just adding a file. Pages open in a preview dialog with keyboard focus handled.',

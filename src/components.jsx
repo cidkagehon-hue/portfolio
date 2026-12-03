@@ -48,10 +48,10 @@ function StatCard({ value, label }) {
 
 function WeekBadge({ children }) { return <span className="week-badge">{children}</span>; }
 
-function ProjectCard({ id, title, tech, week, summary, liked, onLike }) {
+function ProjectCard({ id, title, tech, week, team, summary, liked, onLike }) {
   return (
     <article className="project">
-      <p className="week">{week}</p>
+      <p className="week">{week}{team && <span className="team-badge">{team}</span>}</p>
       <h3><Link to={'/projects/' + id}>{title}</Link></h3>
       <p>{summary}</p>
       <div className="tags">{tech.map((t) => <Tag key={t}>{t}</Tag>)}</div>
@@ -67,4 +67,13 @@ function Initials({ name, photo, size }) {
   return photo
     ? <img className="avatar" src={photo} alt={name + "'s photo"} width={size} height={size} />
     : <span className="avatar" style={{ width: size, height: size }} aria-hidden="true">{letters}</span>;
+}
+
+function FactCard({ icon, label, value }) {
+  return (
+    <div className="fact">
+      <span className="fact-icon" aria-hidden="true">{icon}</span>
+      <span><small>{label}</small><strong>{value}</strong></span>
+    </div>
+  );
 }

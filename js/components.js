@@ -24,7 +24,7 @@ function useStoredState(key, initial) {
   return [value, setValue];
 }
 function useTheme() {
-  const [theme, setTheme] = useStoredState("theme-v2", document.documentElement.dataset.theme || "light");
+  const [theme, setTheme] = useStoredState("theme-v3", document.documentElement.dataset.theme || "dark");
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
   }, [theme]);

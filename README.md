@@ -12,7 +12,7 @@ Live: https://cidkagehon-hue.github.io/portfolio/
 
 The JSX source is in `src/`. Each file is compiled ahead of time into the matching file in `js/`, so the browser does not need Babel. All the text (facts, terminal lines, my story, projects) lives in `src/data.js`.
 
-Design: "Steppe & Signal", Mongolian-flag blue and red with a terminal touch, Space Grotesk + JetBrains Mono, light and dark themes.
+Design: "Cozy Christmas Evening": lamplight, dark wood, a fairy-light garland, red ribbons and gold. Fraunces + Nunito Sans + JetBrains Mono. Evening (dark) is the default; the ☀ button switches to a warm daytime version.
 
 ## Featured
 - **FINORA**, our team personal finance manager (with Anar): [live app](https://cidkagehon-hue.github.io/homework-site/FINORA/app/index.html) · [project website](https://cidkagehon-hue.github.io/homework-site/FINORA/)

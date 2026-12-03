@@ -54,7 +54,7 @@ function ProfileEditor({ profile, onSave, onCancel }) {
 
   return (
     <form className="panel form" onSubmit={handleSubmit} noValidate aria-labelledby="edit-title">
-      <h2 id="edit-title">Edit my profile <WeekBadge>Week 13 Mon · forms</WeekBadge></h2>
+      <h2 id="edit-title">Edit my profile</h2>
       <label htmlFor="p-name">Name</label>
       <input id="p-name" name="name" value={form.name} onChange={handleChange} {...a11y('name')} />
       {err('name')}
@@ -117,7 +117,7 @@ function LearningList() {
 
   return (
     <section className="panel" aria-labelledby="ll-title">
-      <h2 id="ll-title">What I want to learn next <WeekBadge>Week 12 Mon · useState</WeekBadge></h2>
+      <h2 id="ll-title">What I want to learn next</h2>
       <p className="muted">{left} of {items.length} still to learn</p>
       <ul className="todo">
         {items.map((i) => (

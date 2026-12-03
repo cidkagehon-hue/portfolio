@@ -12,7 +12,7 @@ function GitHubRepos() {
   }, []);
   return (
     <section className="panel">
-      <h2>Live from GitHub <WeekBadge>Week 12 Fri · useEffect</WeekBadge></h2>
+      <h2>Live from GitHub</h2>
       {status === 'loading' && <p className="muted">Loading my repositories…</p>}
       {status === 'error' && <p className="muted">GitHub isn't answering right now. <a href={GH}>See my repositories on GitHub</a>.</p>}
       {status === 'ready' && (

@@ -20,6 +20,12 @@ const FACTS = [
   { icon: "\u{1F510}", label: "Most curious about", value: "Cybersecurity" },
   { icon: "\u{1F5E3}\uFE0F", label: "Languages", value: "Mongolian \xB7 English \xB7 Korean (learning)" }
 ];
+const TERMINAL = [
+  ["whoami", "ankhaa \xB7 CS student"],
+  ["cat origin.txt", "Mongolia \u{1F1F2}\u{1F1F3} \u2192 Seongnam, Korea \u{1F1F0}\u{1F1F7}"],
+  ["ls interests/", "cybersecurity/  web/  korean/"],
+  ["./now --project", "FINORA \xB7 personal finance manager"]
+];
 const HERO_LEAD = "I'm a student from Mongolia at Gachon University in Korea. I'm learning to build for the web, and I'm most curious about cybersecurity: how sites work under the hood and how to keep them safe.";
 const STORY = [
   "I'm Ankhaa, from Mongolia. I came to Korea to study at Gachon University, so right now I'm learning two kinds of language at once: Korean for everyday life, and the languages of the web for my future.",
@@ -120,11 +126,3 @@ const SKILLS = [
   { name: "Web security basics", level: 2 }
 ];
 const COURSE_WEEKS = 13;
-const WEEK_MAP = [
-  { week: "Week 10", what: "Git, GitHub and GitHub Pages: this site is its own repository." },
-  { week: "Week 11", what: "Components and props: ProjectCard, SkillBar, Tag, StatCard." },
-  { week: "Week 12 Mon", what: "useState with arrays and objects: likes, filters, theme and my learning list (add, tick, remove without mutating)." },
-  { week: "Week 12 Fri", what: "useEffect: weather widget (city or latitude/longitude, abortable fetch), GitHub repos, page titles, saving to localStorage." },
-  { week: "Week 13 Mon", what: "Controlled forms: the profile editor on About (validation, bio counter, photo with useRef, skill tags) and the contact form." },
-  { week: "Week 13 Fri", what: "React Router: Home, About, Projects, Contact, /projects/:id with useParams, NavLink, useNavigate and a 404." }
-];

@@ -37,7 +37,7 @@ function Contact() {
       <h1>Contact</h1>
       <p className="lead">Questions about a project? Send me a note. (Demo form: the message is logged to the browser console, nothing is sent.)</p>
       <form className="panel form" onSubmit={handleSubmit} noValidate>
-        <h2>Message <WeekBadge>Week 13 Mon · controlled form</WeekBadge></h2>
+        <h2>Message</h2>
         <label htmlFor="name">Name</label>
         <input id="name" name="name" value={form.name} onChange={handleChange} autoComplete="name" {...a11y('name')} />
         {errors.name && <p className="err" id="name-err">{errors.name}</p>}

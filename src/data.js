@@ -26,6 +26,14 @@ const FACTS = [
   { icon: '🗣️', label: 'Languages', value: 'Mongolian · English · Korean (learning)' }
 ];
 
+// Lines in the terminal window on the Home page: [command, output]
+const TERMINAL = [
+  ['whoami', 'ankhaa · CS student'],
+  ['cat origin.txt', 'Mongolia 🇲🇳 → Seongnam, Korea 🇰🇷'],
+  ['ls interests/', 'cybersecurity/  web/  korean/'],
+  ['./now --project', 'FINORA · personal finance manager']
+];
+
 const HERO_LEAD = "I'm a student from Mongolia at Gachon University in Korea. I'm learning to build for the web, and I'm most curious about cybersecurity: how sites work under the hood and how to keep them safe.";
 
 // "My story" on the About page: one string per paragraph, edit freely
@@ -78,12 +86,3 @@ const SKILLS = [
 
 const COURSE_WEEKS = 13; // weeks of Web Programming homework so far
 
-// Which course week each React feature on this site comes from
-const WEEK_MAP = [
-  { week: 'Week 10', what: 'Git, GitHub and GitHub Pages: this site is its own repository.' },
-  { week: 'Week 11', what: 'Components and props: ProjectCard, SkillBar, Tag, StatCard.' },
-  { week: 'Week 12 Mon', what: 'useState with arrays and objects: likes, filters, theme and my learning list (add, tick, remove without mutating).' },
-  { week: 'Week 12 Fri', what: 'useEffect: weather widget (city or latitude/longitude, abortable fetch), GitHub repos, page titles, saving to localStorage.' },
-  { week: 'Week 13 Mon', what: 'Controlled forms: the profile editor on About (validation, bio counter, photo with useRef, skill tags) and the contact form.' },
-  { week: 'Week 13 Fri', what: 'React Router: Home, About, Projects, Contact, /projects/:id with useParams, NavLink, useNavigate and a 404.' }
-];

@@ -1,27 +1,37 @@
-// pages/Projects.jsx: grid of ProjectCard components, filter by tech (useState + .filter), likes, live GitHub repos
-function GitHubRepos() {
-  const [repos, setRepos] = useState([]);
-  const [status, setStatus] = useState('loading');
-  useEffect(() => {
-    const ctrl = new AbortController();
-    fetch('https://api.github.com/users/cidkagehon-hue/repos?sort=updated&per_page=10', { signal: ctrl.signal })
-      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then((data) => { setRepos(data); setStatus('ready'); })
-      .catch((e) => { if (e.name !== 'AbortError') setStatus('error'); });
-    return () => ctrl.abort();
-  }, []);
+// pages/Projects.jsx: grid of ProjectCard components, filter by tech (useState + .filter), likes, and my live GitHub repos with a language filter
+// Week 14 Monday homework: the GitHub part of this page uses the real GitHub API through my useFetch hook
+function RepoCard({ repo }) {
   return (
-    <section className="panel">
-      <h2>Live from GitHub</h2>
-      {status === 'loading' && <p className="muted">Loading my repositories…</p>}
-      {status === 'error' && <p className="muted">GitHub isn't answering right now. <a href={GH}>See my repositories on GitHub</a>.</p>}
-      {status === 'ready' && (
-        <ul className="repos">
-          {repos.map((r) => (
-            <li key={r.id}><a href={r.html_url}>{r.name}</a><span className="muted">{r.description || 'No description'} · updated {new Date(r.pushed_at).toLocaleDateString('en-GB')}</span></li>
-          ))}
-        </ul>
-      )}
+    <article className="project">
+      <p className="week">{repo.language || 'No language'}</p>
+      <h3><Link to={'/projects/' + repo.name}>{repo.name}</Link></h3>
+      <p>{repo.description || 'No description yet.'}</p>
+      {repo.topics && repo.topics.length > 0 && <div className="tags">{repo.topics.map((t) => <Tag key={t}>{t}</Tag>)}</div>}
+      <p className="repo-stats"><span title="Stars">★ {repo.stargazers_count}</span> <span title="Forks">⑂ {repo.forks_count}</span></p>
+      <div className="cta small">
+        <a href={repo.html_url}>GitHub ↗</a>
+        {repo.homepage && <a href={repo.homepage}>Live demo ↗</a>}
+        <Link to={'/projects/' + repo.name}>Details →</Link>
+      </div>
+    </article>
+  );
+}
+
+function GitHubRepos() {
+  const { data: repos, loading, error } = useFetch(GH_API + '/users/' + GH_USER + '/repos?sort=updated&per_page=10');
+  const [lang, setLang] = useState('All');
+  if (loading) return <section className="panel"><h2>Live from GitHub</h2><p className="muted">Loading my repositories…</p></section>;
+  if (error) return <section className="panel"><h2>Live from GitHub</h2><p className="err">{error}</p><p className="muted"><a href={GH}>See my repositories on GitHub</a>.</p></section>;
+  const langs = ['All', ...new Set(repos.map((r) => r.language).filter(Boolean))];
+  const shown = lang === 'All' ? repos : repos.filter((r) => r.language === lang);
+  return (
+    <section className="panel" aria-labelledby="gh-title">
+      <h2 id="gh-title">Live from GitHub</h2>
+      <p className="muted">My {repos.length} most recently updated repositories, loaded from api.github.com. Click a card to see its latest commits.</p>
+      <div className="filters" role="group" aria-label="Filter repositories by language">
+        {langs.map((l) => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l}</button>)}
+      </div>
+      <div className="grid">{shown.map((r) => <RepoCard key={r.id} repo={r} />)}</div>
     </section>
   );
 }

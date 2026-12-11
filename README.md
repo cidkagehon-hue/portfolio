@@ -9,6 +9,8 @@ Live: https://cidkagehon-hue.github.io/portfolio/
 - **Week 11** components and props (`ProjectCard`, `SkillBar`, `Tag`)
 - **Week 12** `useState` (likes, filter, theme) and `useEffect` (page title, saving the theme, loading my GitHub repos)
 - **Week 13** a controlled contact form with validation, and React Router (`/`, `/projects`, `/projects/:id`, `/contact`, 404)
+- **Week 14 Mon** homework: a `useFetch` hook (`src/hooks/useFetch.js`); the Projects page lists my GitHub repos with a language filter; `/projects/:name` shows a repo with its last 3 commits; the About page loads my GitHub avatar, bio and followers
+- **Week 14 Fri** Node.js on my page: project cards for my Node.js server lab, grade calculator CLI and Express courses API
 
 The JSX source is in `src/`. Each file is compiled ahead of time into the matching file in `js/`, so the browser does not need Babel. All the text (facts, terminal lines, my story, projects) lives in `src/data.js`.
 

@@ -1,6 +1,8 @@
 // data.js: all the content the pages show, kept out of the JSX (Week 13 Friday)
 const HUB = 'https://cidkagehon-hue.github.io/homework-site/';
 const GH = 'https://github.com/cidkagehon-hue';
+const GH_USER = 'cidkagehon-hue';
+const GH_API = 'https://api.github.com';
 
 const PROFILE = {
   name: 'Ankhaa',
@@ -8,7 +10,7 @@ const PROFILE = {
   major: 'Computer Science',
   year: '1',
   bio: "I'm learning to build for the web, with a special interest in cybersecurity and how sites work under the hood.",
-  skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Git'],
+  skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Node.js', 'Express', 'Git'],
   photo: ''
 };
 
@@ -31,6 +33,7 @@ const TERMINAL = [
   ['whoami', 'ankhaa · CS student'],
   ['cat origin.txt', 'Mongolia 🇲🇳 → Seongnam, Korea 🇰🇷'],
   ['ls interests/', 'cybersecurity/  web/  korean/'],
+  ['node grades.js', '5 students graded → grades.json'],
   ['./now --project', 'FINORA · personal finance manager']
 ];
 
@@ -39,7 +42,7 @@ const HERO_LEAD = "I'm a student from Mongolia at Gachon University in Korea. I'
 // "My story" on the About page: one string per paragraph, edit freely
 const STORY = [
   "I'm Ankhaa, from Mongolia. I came to Korea to study at Gachon University, so right now I'm learning two kinds of language at once: Korean for everyday life, and the languages of the web for my future.",
-  "I like knowing how things work under the hood. That is what pulled me toward cybersecurity: before you can protect a website, you have to understand how it is built. Web Programming (K0126002) was my first big step, from plain HTML pages in Week 2 to React apps with routing by Week 13.",
+  "I like knowing how things work under the hood. That is what pulled me toward cybersecurity: before you can protect a website, you have to understand how it is built. Web Programming (K0126002) was my first big step, from plain HTML pages in Week 2 to React apps with routing by Week 13, and then my first servers with Node.js and Express in Weeks 14 and 15.",
   "My biggest project so far is FINORA, a personal finance manager I built with my teammate Anar. Next I want to learn TypeScript and the OWASP Top 10, so the things I build are both useful and safe."
 ];
 
@@ -49,7 +52,7 @@ const PROJECTS = [
     summary: 'Our team project: track income and expenses, set monthly budgets, see charts and save toward goals, all in Korean won.',
     details: 'A dashboard with balance, income, expenses and savings, a 6-month cash-flow chart and a spending-by-category doughnut (Chart.js). Transactions can be added, searched and filtered; budgets and savings goals are saved in localStorage. It also has a project website with the idea, features, tech stack and roadmap.',
     live: HUB + 'FINORA/app/index.html', site: HUB + 'FINORA/', repo: GH + '/homework-site/tree/main/FINORA' },
-  { id: 'homework-hub', title: 'Homework Hub', tech: ['HTML', 'CSS', 'JavaScript'], week: 'Weeks 2–13',
+  { id: 'homework-hub', title: 'Homework Hub', tech: ['HTML', 'CSS', 'JavaScript'], week: 'Weeks 2–15',
     summary: 'The site that collects every Web Programming assignment, generated from my folders by a small shell script.',
     details: 'Each week has its own folder. A build script reads the folders and writes the home page, so adding homework is just adding a file. Pages open in a preview dialog with keyboard focus handled.',
     live: HUB, repo: GH + '/homework-site' },
@@ -57,6 +60,18 @@ const PROJECTS = [
     summary: 'Searches the Open Library API and shows covers, authors and years, with loading and error states.',
     details: 'Uses fetch with async/await and try/catch. Deployed as its own repository on GitHub Pages in Week 10.',
     live: 'https://cidkagehon-hue.github.io/webpro-book-search/', repo: GH + '/webpro-book-search' },
+  { id: 'node-lab', title: 'Node.js Server Lab', tech: ['Node.js'], week: 'Week 14',
+    summary: 'My first server with the built-in http module: GET /, GET /time, GET /data and a 404 for everything else.',
+    details: 'Made with npm init, a start script and dotenv so the port comes from a .env file. The bonus route reads a JSON file with fs/promises and returns it. I tested every route with curl.',
+    live: HUB + 'week14-2/task-2.html', repo: GH + '/homework-site/tree/main/week14-2/node-lab' },
+  { id: 'grade-calculator', title: 'Student Grade Calculator (CLI)', tech: ['Node.js'], week: 'Week 14',
+    summary: 'A Node.js script that reads students.json, works out each average and letter grade, and writes grades.json.',
+    details: 'Uses fs/promises with async/await, prints a table in the terminal and saves the results as a new JSON file.',
+    live: HUB + 'week14-2/task-3.html', repo: GH + '/homework-site/tree/main/week14-2/grade-calculator' },
+  { id: 'courses-api', title: 'Courses REST API', tech: ['Node.js', 'Express'], week: 'Week 15',
+    summary: 'An Express API for Gachon courses: list (with ?dept= filter), get one, create, update and delete.',
+    details: 'Validation returns 400 with a clear message, missing courses return 404, and a logger middleware prints the method, URL, status and response time of every request.',
+    live: HUB + 'week15-1/task-2.html', repo: GH + '/homework-site/tree/main/week15-1/courses-api' },
   { id: 'weather', title: 'Weather Dashboard', tech: ['React', 'API'], week: 'Week 12',
     summary: 'Open-Meteo weather by city name or by latitude and longitude, loaded with useEffect.',
     details: 'Search a city (geocoding endpoint), type coordinates, or use your location. Requests are aborted when the place changes, and network, bad-coordinate and rate-limit errors get their own messages.',
@@ -81,8 +96,8 @@ const PROJECTS = [
 
 const SKILLS = [
   { name: 'HTML', level: 4 }, { name: 'CSS', level: 4 }, { name: 'JavaScript', level: 3 },
-  { name: 'React', level: 3 }, { name: 'Git & GitHub', level: 3 }, { name: 'Web security basics', level: 2 }
+  { name: 'React', level: 3 }, { name: 'Node.js & Express', level: 2 }, { name: 'Git & GitHub', level: 3 }, { name: 'Web security basics', level: 2 }
 ];
 
-const COURSE_WEEKS = 13; // weeks of Web Programming homework so far
+const COURSE_WEEKS = 15; // weeks of Web Programming homework so far
 

@@ -136,6 +136,27 @@ function LearningList() {
   );
 }
 
+// Week 14 Monday homework: my GitHub profile (avatar, bio, followers) loaded with useFetch
+function GitHubProfile() {
+  const { data: u, loading, error } = useFetch(GH_API + '/users/' + GH_USER);
+  return (
+    <section className="panel profile" aria-labelledby="gh-profile">
+      {loading && <p className="muted">Loading my GitHub profile…</p>}
+      {error && <p className="err">{error}</p>}
+      {u && (
+        <>
+          <img className="avatar" src={u.avatar_url} alt={'GitHub avatar of ' + u.login} width="96" height="96" />
+          <div>
+            <h2 id="gh-profile">On GitHub: <a href={u.html_url}>@{u.login}</a></h2>
+            <p>{u.bio || 'No GitHub bio yet.'}</p>
+            <p className="muted">{u.followers} followers · {u.following} following · {u.public_repos} public repositories · joined {new Date(u.created_at).getFullYear()}</p>
+          </div>
+        </>
+      )}
+    </section>
+  );
+}
+
 function About() {
   usePageTitle('About');
   const [profile, setProfile] = useStoredState('profile', PROFILE);
@@ -160,6 +181,7 @@ function About() {
         <ProfileEditor profile={profile} onCancel={() => setEditing(false)}
           onSave={(p) => { setProfile(p); setEditing(false); setSaved(true); }} />
       )}
+      <GitHubProfile />
       <section className="panel story" aria-labelledby="story-title">
         <h2 id="story-title">My story</h2>
         {STORY.map((para, i) => <p key={i}>{para}</p>)}
